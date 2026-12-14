@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <title>پیام ناشناس | نسخه اصلی</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{
+      --bg:#080b14;--panel:#101725;--panel2:#141f30;--cyan:#25bfff;
+      --blue:#287bff;--white:#f5f8ff;--muted:#a9b5c8;--line:rgba(143,177,220,.15);
+      --glow:0 0 34px rgba(37,191,255,.2);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100vh;color:var(--white);
+      font-family:Tahoma,"Segoe UI",sans-serif;
+      background:
+       radial-gradient(ellipse at 50% -10%,rgba(28,112,210,.25),transparent 42%),
+       radial-gradient(circle at 5% 55%,rgba(35,191,255,.08),transparent 25%),
+       var(--bg);
+      overflow-x:hidden
+    }
+    body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(37,191,255,.12);border-radius:50%;width:320px;height:320px;z-index:-1;animation:orbit 18s linear infinite}
+    body:before{top:12%;left:-220px}body:after{bottom:4%;right:-245px;width:390px;height:390px;animation-direction:reverse}
+    .wrap{width:min(100% - 28px,520px);margin:auto;padding:20px 0 34px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+    .brand-mark{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#168eea,#1748a8);box-shadow:0 0 24px #168eea55;font-size:19px}
+    .status{font-size:11px;color:#8ce4ff;border:1px solid #25bfff55;background:#25bfff12;padding:7px 10px;border-radius:30px}
+    .hero{text-align:center;position:relative;padding:14px 8px 20px}
+    .art{width:190px;height:190px;margin:0 auto 18px;position:relative;display:grid;place-items:center}
+    .ring,.ring2{position:absolute;border:1px solid #25bfff55;border-radius:50%;inset:5px;animation:pulse 3s ease-in-out infinite}
+    .ring2{inset:-8px;border-color:#287bff55;animation-delay:1.2s}
+    .orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#55d9ff;box-shadow:0 0 16px #25bfff;top:15px;right:30px;animation:orbit 7s linear infinite}
+    .avatar{width:145px;height:145px;border-radius:38px;display:grid;place-items:center;background:linear-gradient(145deg,#17263a,#0d1421);border:1px solid #5ccfff55;box-shadow:var(--glow);font-size:68px;position:relative;overflow:hidden}
+    .avatar:after{content:"";position:absolute;inset:-80% -20%;background:linear-gradient(110deg,transparent 40%,#ffffff15 50%,transparent 60%);transform:rotate(20deg);animation:shine 5s ease-in-out infinite}
+    h1{font-size:clamp(23px,6vw,30px);line-height:1.55;margin:8px 0 5px;font-weight:900}
+    .verified{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#239df2;color:white;font-size:14px;margin-right:5px;box-shadow:0 0 15px #239df277}
+    .sub{color:var(--muted);font-size:13px;line-height:2;margin:8px auto 0;max-width:390px}
+    .tagline{display:inline-block;margin-top:14px;padding:8px 13px;border:1px solid #25bfff40;border-radius:30px;color:#a8eaff;background:#25bfff0d;font-size:12px}
+    .actions{display:grid;gap:11px;margin:18px 0 25px}
+    .btn{width:100%;border:0;border-radius:17px;padding:16px 18px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:white;font:700 14px Tahoma,sans-serif;cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s}
+    .btn:active{transform:scale(.975)}
+    .primary{background:linear-gradient(100deg,#168eea,#2462ed);box-shadow:0 10px 28px #176eea44}
+    .secondary{background:linear-gradient(100deg,#172638,#121d2c);border:1px solid #3c668b88}
+    .third{background:linear-gradient(100deg,#172334,#151a2b);border:1px solid #5554a088}
+    .btn:hover{filter:brightness(1.12);box-shadow:var(--glow)}
+    .btn .ico{font-size:19px}
+    .section-title{font-size:15px;font-weight:800;margin:22px 2px 12px;display:flex;align-items:center;gap:8px}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .feature{background:linear-gradient(145deg,#121d2b,#0e1521);border:1px solid var(--line);border-radius:17px;padding:15px 13px;min-height:104px;position:relative;overflow:hidden}
+    .feature:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:#25bfff0b;left:-24px;bottom:-32px}
+    .feature .emoji{font-size:23px;display:block;margin-bottom:9px}
+    .feature b{font-size:12px;line-height:1.8;display:block}
+    .feature small{display:block;color:var(--muted);font-size:10px;line-height:1.8;margin-top:3px}
+    .vip{margin-top:12px;padding:16px;border:1px solid #d5a84b55;border-radius:18px;background:linear-gradient(120deg,#30251655,#171b29);display:flex;gap:12px;align-items:center}
+    .vip-icon{font-size:27px}
+    .vip b{font-size:13px}.vip p{margin:5px 0 0;color:#c5b99f;font-size:11px;line-height:1.8}
+    .notice{margin-top:18px;padding:15px;border-radius:16px;background:#111b29;border:1px solid #4d83a044;color:#b9c8da;font-size:11px;line-height:2.1}
+    .notice strong{color:#7edcff}
+    .footer{text-align:center;color:#718096;font-size:10px;margin-top:22px}
+    .spark{position:fixed;width:4px;height:4px;border-radius:50%;background:#6ddcff;box-shadow:0 0 10px #25bfff;opacity:.6;pointer-events:none;animation:float 7s ease-in-out infinite}
+    .s1{top:22%;left:9%}.s2{top:68%;right:8%;animation-delay:2s}.s3{top:45%;left:4%;animation-delay:4s}
+    @keyframes pulse{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes shine{0%,65%,100%{transform:translateX(-130%) rotate(20deg)}35%{transform:translateX(130%) rotate(20deg)}}
+    @keyframes float{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-25px);opacity:.9}}
+    @media(min-width:480px){.wrap{padding-top:28px}.art{width:210px;height:210px}.avatar{width:158px;height:158px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✉</span><span>پیام ناشناس</span></div>
+      <span class="status">● نسخه اصلی</span>
+    </header>
+
+    <section class="hero">
+      <div class="art" aria-hidden="true">
+        <div class="ring"></div><div class="ring2"></div><span class="orbit-dot"></span>
+        <div class="avatar">🕵️‍♂️</div>
+      </div>
+      <h1>ربات لینک پیام ناشناس <span class="verified" title="نشان طراحی‌شده">✓</span></h1>
+      <p class="sub">💎 اولین و معتبرترین ربات لینک پیام ناشناس<br>با قابلیت‌های پیشرفته 🔥</p>
+      <span class="tagline">ناشناس بمون، حرفتو بزن! 👀</span>
+    </section>
+
+    <section class="actions" aria-label="دسترسی سریع">
+      <a class="btn primary" href="https://t.me/Payamnashenasapp?start=alert"><span class="ico">🔗</span> دریافت لینک ناشناس من</a>
+      <a class="btn secondary" href="https://t.me/Payamnashenasapp?start=alert"><span class="ico">🤫</span> ثبت اعتراف من</a>
+      <a class="btn third" href="https://t.me/Payamnashenasapp?start=alert"><span class="ico">📜</span> اعتراف‌نامه‌های بقیه</a>
+    </section>
+
+    <div class="section-title">✨ امکانات ربات</div>
+    <section class="features">
+      <article class="feature"><span class="emoji">🔗</span><b>لینک پیام ناشناس شخصی</b><small>لینک اختصاصی خودت رو دریافت کن.</small></article>
+      <article class="feature"><span class="emoji">🤫</span><b>ثبت اعتراف ناشناس</b><small>حرفت رو بدون نمایش هویت ثبت کن.</small></article>
+      <article class="feature"><span class="emoji">👀</span><b>مشاهده اعتراف‌ها</b><small>اعتراف‌های دیگران رو ناشناس بخون.</small></article>
+      <article class="feature"><span class="emoji">💎</span><b>اشتراک VIP</b><small>دسترسی به امکانات ویژه و لینک فضول‌یاب.</small></article>
+    </section>
+
+    <section class="vip">
+      <span class="vip-icon">💎</span>
+      <div><b>تجربه کامل‌تر با اشتراک VIP</b><p>امکانات ویژه و دریافت لینک فضول‌یاب در بخش VIP ربات.</p></div>
+    </section>
+
+    <aside class="notice">
+      <strong>📌 توجه:</strong>
+      لینک فضول‌یاب با لینک پیام ناشناس متفاوت است. پیام‌ها به‌صورت ناشناس ارسال می‌شوند؛ برای جزئیات نحوه نگهداری و پردازش اطلاعات، توضیحات و قوانین داخل خود ربات را مطالعه کنید.
+    </aside>
+    <footer class="footer">سادگی در استفاده، آزادی در بیان ✦</footer>
+  </main>
+  <script>
+    (() => {
+      const tg = window.Telegram?.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        try { tg.setHeaderColor('#080b14'); tg.setBackgroundColor('#080b14'); } catch(e) {}
+      }
+      document.querySelectorAll('a[href^="https://t.me/"]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (tg?.openTelegramLink) {
+            event.preventDefault();
+            tg.openTelegramLink(link.href);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
